@@ -1,0 +1,281 @@
+<html><head>
+    <!--[if lt IE 9]>
+		<script src="../js/html5.js"></script>
+	<![endif]-->
+    <!-- meta [start]-->
+    <title>威秀影城線上訂票系統</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1, user-scalable=yes">
+    <meta name="description" content="威秀影城線上訂票系統。">
+    <meta name="keywords" content="威秀, 威秀影城, 線上訂票, 電影訂票">
+    <meta name="author" content="威秀影城線上訂票系統">
+    <meta name="copyright" content="威秀影城線上訂票系統">
+    <meta name="Robots" content="all">
+    <meta http-equiv="content-language" content="zh-TW">
+    <meta name="revisit-after" content="7 days">
+    <meta name="distribution" content="GLOBAL">
+    <meta name="GOOGLEBOT" content="index, follow">
+    <meta property="og:title" content="威秀影城線上訂票系統">
+    <meta property="og:description" content="威秀影城線上訂票系統。">
+    <meta property="og:site_name" content="威秀影城線上訂票系統">
+    <meta property="og:type" content="company">
+    <meta property="og:image" content="http://www.vscinemas.com.tw/images/thumbnail.jpg">
+    <link rel="image_src" href="../images/thumbnail.jpg">
+    <link rel="shortcut icon" href="http://www.vscinemas.com.tw/favicon.ico">
+    <!-- meta [end]-->
+    <!-- Source [jquery] (lib)-->
+    <script async="" src="//www.google-analytics.com/analytics.js"></script><script type="text/javascript" src="../js/jquery-2.1.0.min.js"></script>
+    <!--use iframe-auto-height-->
+    <script type="text/javascript" src="../js/jquery.iframe-auto-height.plugin.js"></script>
+    <script type="text/javascript" src="../js/jquery.browser.js"></script>
+    <!-- [sticky] (For Movie List)-->
+    <script type="text/javascript" src="../js/jquery.sticky.js"></script>
+    <!--form check-->
+    <link rel="stylesheet" href="../js/validation/validationEngine.jquery.css">
+    <script type="text/javascript" src="../js/validation/jquery-migrate-1.1.0.js"></script>
+    <script type="text/javascript" src="../js/validation/languages/jquery.validationEngine-zh_TW.js" charset="utf-8"></script>
+    <script type="text/javascript" src="../js/validation/jquery.validationEngine.js" charset="utf-8"></script>
+    
+    <script>
+        jQuery(document).ready(function () {
+            $.validationEngine.defaults.scroll = false;
+            jQuery('.formArea').validationEngine('attach', {
+                onValidationComplete: function (form, status) {
+                    if (status) {
+                        //$(".ticketArticle").addClass('hidden');
+                        $(".formArea").addClass('hidden');
+                        $(".moviePlace").removeClass('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+    
+    <script type="text/javascript">
+        $(function () {
+            $("select#theater").on("change", function () {
+                if (this.value) {
+                    window.location.href = '?cinema=' + this.value;
+                }
+            });
+        });
+    </script>
+    <!-- Code-->
+    <script type="text/javascript" src="../js/ticket.js"></script>
+    <!-- POPUP Code-->
+    <script type="text/javascript" src="../js/share.js"></script>
+    <link href="../css/reset.css" rel="stylesheet" type="text/css">
+    <link href="../css/styles.css" rel="stylesheet" type="text/css">
+    <link href="../css/ticketing.css" rel="stylesheet" type="text/css">
+    <link href="../css/share.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <div id="browserBar" class="browserBar">
+        <p>
+            您的瀏覽器版本已過時許久，請更新您的瀏覽器以便獲得更好的體驗!</p>
+        <a href="http://windows.microsoft.com/zh-tw/internet-explorer/download-ie" target="_blank">
+            <img src="../images/IE.png" alt="下載最新版IE瀏覽器" title="下載最新版IE瀏覽器" class="explore"></a><a href="https://www.google.com/intl/zh-TW/chrome/" target="_blank"><img src="../images/Chrome.png" alt="下載最新版Chrome瀏覽器" title="下載最新版Chrome瀏覽器" class="explore"></a><a href="http://moztw.org/firefox/" target="_b lank"><img src="../images/Firefox.png" alt="下載最新版Firefox瀏覽器" title="下載最新版Firefox瀏覽器" class="explore"></a><a href="http://www.apple.com/tw/safari/" target="_blank"><img src="../images/Safari.png" alt="下載最新版Safari瀏覽器" title="下載最新版Safari瀏覽器" class="explore"></a><a href="http://www.opera.com/zh-tw" target="_blank"><img src="../images/Opera.png" alt="下載最新版Opera瀏覽器" title="下載最新版Opera瀏覽器" class="explore"></a>
+    </div>
+    <div id="browser" class="browserWindow">
+        <section class="browserArea">
+            <h1>很抱歉!</h1>
+            <a href="#" onclick="closePopup()" id="close" class="icon-delete"></a>
+            <section class="group">
+                <p>您的瀏覽器版本已過時許久，威秀影城無法支援您的版本，請更新您的瀏覽器以便獲得更好的動畫瀏覽體驗!</p>
+                <p>若您開啟相容性，請關閉相容性即可瀏覽!</p>
+                <section class="helf">
+                    <p class="note">如果您是Windows XP使用者，建議您安裝:</p>
+                    <a href="https://www.google.com/intl/zh-TW/chrome/" target="_blank">
+                        <img src="../images/Chrome.png" alt="下載最新版Chrome瀏覽器" title="下載最新版Chrome瀏覽器" class="explore"></a><a href="http://moztw.org/firefox/" target="_b lank"><img src="../images/Firefox.png" alt="下載最新版Firefox瀏覽器" title="下載最新版Firefox瀏覽器" class="explore"></a><a href="http://www.apple.com/tw/safari/" target="_blank"><img src="../images/Safari.png" alt="下載最新版Safari瀏覽器" title="下載最新版Safari瀏覽器" class="explore"></a><a href="http://www.opera.com/zh-tw" target="_blank"><img src="../images/Opera.png" alt="下載最新版Opera瀏覽器" title="下載最新版Opera瀏覽器" class="explore"></a>
+                </section>
+                <section class="helf">
+                    <p class="note">如果您是Windows Vista / 7使用者，建議您安裝:</p>
+                    <a href="http://windows.microsoft.com/zh-tw/internet-explorer/download-ie" target="_blank">
+                        <img src="../images/IE.png" alt="下載最新版IE瀏覽器" title="下載最新版IE瀏覽器" class="explore"></a><a href="https://www.google.com/intl/zh-TW/chrome/" target="_blank"><img src="../images/Chrome.png" alt="下載最新版Chrome瀏覽器" title="下載最新版Chrome瀏覽器" class="explore"></a><a href="http://moztw.org/firefox/" target="_b lank"><img src="../images/Firefox.png" alt="下載最新版Firefox瀏覽器" title="下載最新版Firefox瀏覽器" class="explore"></a><a href="http://www.apple.com/tw/safari/" target="_blank"><img src="../images/Safari.png" alt="下載最新版Safari瀏覽器" title="下載最新版Safari瀏覽器" class="explore"></a><a href="http://www.opera.com/zh-tw" target="_blank"><img src="../images/Opera.png" alt="下載最新版Opera瀏覽器" title="下載最新版Opera瀏覽器" class="explore"></a>
+                </section>
+            </section>
+        </section>
+    </div>
+    <!--popup說明區塊-->
+    <!--級數說明-->
+    <section id="videoInfo" class="popupArea">
+        <div class="popupBox" style="height: 692px; top: 5%;">
+            <a href="#" class="popupClose"></a>
+            <h2>級數說明</h2>
+            <!--iframe Content - _videoInfo.htm-->
+            <iframe marginwidth="0" marginheight="0" src="iframeContent/_videoInfo.htm" frameborder="0" scrolling="no" style="height: 644px;"></iframe>
+        </div>
+    </section>
+    <!--票種介紹-->
+    <section id="videoType" class="popupArea">
+        <div class="popupBox" style="height: 692px; top: 5%;">
+            <a href="#" class="popupClose"></a>
+            <h2>票種介紹</h2>
+            <!--iframe Content - _videoType.htm-->
+            <iframe marginwidth="0" marginheight="0" src="iframeContent/_videoType.htm?t=638906946513840544" frameborder="0" scrolling="no" style="height: 1890px;"></iframe>
+        </div>
+    </section>
+    <!--版本介紹-->
+    <section id="videoView" class="popupArea">
+        <div class="popupBox" style="height: 692px; top: 5%;">
+            <a href="#" class="popupClose"></a>
+            <h2>版本介紹</h2>
+            <!--iframe Content - _videoView.htm-->
+            <iframe marginwidth="0" marginheight="0" src="iframeContent/_videoView.htm" frameborder="0" scrolling="no" style="height: 1470px;"></iframe>
+        </div>
+    </section>
+    
+<script type="text/javascript">
+  if (document.URL == 'http://www.vscinemas.com.tw/vsTicketing/')
+    document.location.href = "http://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx";
+</script>
+
+<script type="text/javascript" src="../js/time-range.js?638906946513840544"></script>    
+<header class="ticketHeader">
+    <section>
+        <a href="#" class="icon-menu"></a>
+        <a href="http://www.vscinemas.com.tw/" class="logo" target="_blank">
+            <img src="../images/vscinemas_logo.png" alt="威秀影城線上訂票系統" title="威秀影城線上訂票系統"></a>
+        <ul class="ticketMenu">
+						<!-- <li><a href="https://sales.vscinemas.com.tw/VieShowTicket/Member/Deposit" target="_blank">會員登入</a></li> -->
+						<!-- <li><a href="https://sales.vscinemas.com.tw/VieShowTicket/PaymentHistory" target="_blank">訂票記錄</a></li> -->
+						<!-- <li><a href="https://sales.vscinemas.com.tw/VieShowTicket/Member/Deposit" target="_blank">線上儲值</a></li> -->
+						<li><a href="https://sales.vscinemas.com.tw/VieShowTicketT/Member/Deposit" target="_blank">會員登入</a></li>
+						<li><a href="https://sales.vscinemas.com.tw/VieShowTicketT/PaymentHistory" target="_blank">訂票記錄</a></li>
+						<li><a href="https://sales.vscinemas.com.tw/VieShowTicketT/Member/Deposit" target="_blank">線上儲值</a></li>
+            <!--<li><a href="https://sales.vscinemas.com.tw/Browsing/Loyalty/Signin">會員首頁</a></li>-->
+            <li><a href="https://www.vscinemas.com.tw/Service/" target="_blank">會員服務</a></li>
+            <li><a href="../../2017PaidBooking/" target="_blank">操作說明</a></li>
+        </ul>
+    </section>
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-76067694-1', 'auto');
+        ga('send', 'pageview');
+    </script>
+</header>
+
+    <!-- Movie Menu -->
+    <div id="sticker-sticky-wrapper" class="sticky-wrapper" style="height: 60px;"><section id="sticker" class="moviePlace">
+        <h3>
+            <select id="theater">
+                <option value="">請選擇影城</option>
+                
+                <option value="1|TP">台北信義威秀影城</option>
+                
+                <option value="21|MU">MUVIE CINEMAS 台北松仁</option>
+                
+                <option value="21|MUC">MUVIE CINEMAS 台北松仁(MUCROWN)</option>
+                
+                <option value="35|NL">台北南港 LaLaport威秀影城</option>
+                
+                <option value="12|QS">台北京站威秀影城</option>
+                
+                <option value="34|TX">台北西門威秀影城</option>
+                
+                <option value="16|BQ">板橋大遠百威秀影城</option>
+                
+                <option value="30|GM">中和環球威秀影城</option>
+                
+                <option value="32|HU">新店裕隆城威秀影城</option>
+                
+                <option value="19|LK">林口MITSUI OUTLET PARK威秀影城</option>
+                
+                <option value="20|TY">桃園統領威秀影城</option>
+                
+                <option value="33|TG">桃園桃知道威秀影城</option>
+                
+                <option value="2|HS">新竹大遠百威秀影城</option>
+                
+                <option value="2|HSGC">新竹大遠百威秀影城(Gold Class)</option>
+                
+                <option value="14|BC">新竹巨城威秀影城</option>
+                
+                <option value="18|TF">頭份尚順威秀影城</option>
+                
+                <option value="15|TZ">台中大遠百威秀影城</option>
+                
+                <option value="3|TT01">MUVIE CINEMAS 台中TIGER CITY</option>
+                
+                <option value="3|TT02">MUVIE CINEMAS 台中TIGER CITY(Gold Class)</option>
+                
+                <option value="31|MM">台中大魯閣新時代威秀影城</option>
+                
+                <option value="5|TN">台南大遠百威秀影城</option>
+                
+                <option value="25|FC">台南FOCUS威秀影城</option>
+                
+                <option value="17|NF">台南南紡威秀影城</option>
+                
+                <option value="17|NFGC">台南南紡威秀影城(Gold Class)</option>
+                
+                <option value="6|KS">高雄大遠百威秀影城</option>
+                
+                <option value="6|KSGC">高雄大遠百威秀影城(Gold Class)</option>
+                
+                <option value="22|HL">花蓮新天堂樂園威秀影城</option>
+                
+            </select>
+        </h3>
+        <div id="movieListBox1" class="movieListBox hidden">
+            <ul class="movieList">
+                
+            </ul>
+        </div>
+    </section></div>
+    <!-- Content/First Page -->
+    <article class="ticketArticle">
+        <section class="ticketRule">
+            <div class="ticketTab">
+                <ul>
+                    <li><span class="icon-video"></span>級數說明</li>
+                    <li><span class="icon-type"></span>票種介紹</li>
+                    <li><span class="icon-eyeglasses"></span>版本介紹</li>
+                </ul>
+            </div>
+            <div class="ticketInfo">
+                <!--iframe Content - _ticketInfo.htm-->
+                <iframe marginwidth="0" marginheight="0" src="iframeContent/_ticketInfo.htm" frameborder="0" scrolling="no" style="height: 650px;"></iframe>
+            </div>
+        </section>
+    </article>
+    <!-- Content/Ticket Page -->
+    
+	<footer class="ticketfooter">
+		<address class="copyright">
+			<p>Copyright © 2016 威秀影城 VIESHOW Cinemas. All Rights Reserved.&nbsp; <a href="https://www.vscinemas.com.tw/about/privacy.aspx" target="_blank">隱私權政策</a></p>
+			<div style="text-align:end;padding-right:15px;margin-top:-30px">
+				<p style="font-size:10px;">V 105347635RI09</p>
+			</div>
+		</address>		
+	</footer>
+    <!--scrolltop [toTop]-->
+    <script type="text/javascript" src="../js/scrolltopcontrol.js"></script>
+    <!--[if lte IE 8]>
+	  <script type="text/javascript">
+	    document.getElementById('browserBar').style.visibility='visible';
+	    document.getElementById('browser').style.visibility='visible';
+	    document.getElementById('close').onclick=closePopup;
+	    function closePopup(){
+	    	document.getElementById('browser').style.visibility='hidden';
+	    }
+	  </script>
+	  <![endif]-->
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E6VJK8YTMJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-E6VJK8YTMJ');
+    </script>
+
+
+<div id="topcontrol" title="Scroll Back to Top" style="position: fixed; bottom: 5px; right: 5px; opacity: 0; cursor: pointer;"><a class="toTop"> </a></div><div class="hidden baseWidth">929</div></body></html>
