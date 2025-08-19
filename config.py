@@ -47,6 +47,16 @@ class Config:
     PREFERRED_TIME_START = os.getenv("PREFERRED_TIME_START", "18:00")
     PREFERRED_TIME_END = os.getenv("PREFERRED_TIME_END", "22:00")
 
+    # booking.aspx 速度/穩定性調校參數
+    # 忙碌遮罩最大等待秒數（總上限）
+    BOOKING_BUSY_MAX_WAIT_SEC = float(os.getenv("BOOKING_BUSY_MAX_WAIT_SEC", "2.0"))
+    # 忙碌遮罩輪詢間隔（秒）
+    BOOKING_BUSY_POLL_INTERVAL_SEC = float(os.getenv("BOOKING_BUSY_POLL_INTERVAL_SEC", "0.1"))
+    # 是否啟用直接導向銷售站（若取得 cinemacode 與 session_id）
+    BOOKING_ENABLE_DIRECT_REDIRECT = os.getenv("BOOKING_ENABLE_DIRECT_REDIRECT", "true").lower() == "true"
+    # 從 booking.aspx 跳轉到銷售站的等待秒數上限
+    BOOKING_NAV_WAIT_SEC = float(os.getenv("BOOKING_NAV_WAIT_SEC", "3.0"))
+
 # ---- Module-level aliases for compatibility with current code ----
 # 讓程式可以用 config.MOVIE_TITLE 這類模組層級屬性直接存取設定
 VIESHOW_BASE_URL = Config.VIESHOW_BASE_URL
@@ -72,3 +82,9 @@ USER_INFO = Config.USER_INFO
 NOTIFICATION = Config.NOTIFICATION
 PREFERRED_TIME_START = Config.PREFERRED_TIME_START
 PREFERRED_TIME_END = Config.PREFERRED_TIME_END
+
+# booking.aspx 速度/穩定性調校參數（模組層級別名）
+BOOKING_BUSY_MAX_WAIT_SEC = Config.BOOKING_BUSY_MAX_WAIT_SEC
+BOOKING_BUSY_POLL_INTERVAL_SEC = Config.BOOKING_BUSY_POLL_INTERVAL_SEC
+BOOKING_ENABLE_DIRECT_REDIRECT = Config.BOOKING_ENABLE_DIRECT_REDIRECT
+BOOKING_NAV_WAIT_SEC = Config.BOOKING_NAV_WAIT_SEC

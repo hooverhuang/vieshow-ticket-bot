@@ -1,0 +1,125 @@
+2025-08-19 10:39:23,489 - __main__ - INFO - 開始測試 booking.aspx 頁面處理
+2025-08-19 10:39:23,490 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 10:39:23,490 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 10:39:23,490 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 10:39:23,490 - __main__ - INFO - 目標時間: 
+2025-08-19 10:39:23,490 - __main__ - INFO - 票數: 2
+2025-08-19 10:39:23,520 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 10:39:23,524 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 10:39:25,049 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:39:25,284 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:39:25,443 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 10:39:26,626 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 10:39:26,626 - __main__ - INFO - 開始執行到 booking.aspx 頁面的步驟...
+2025-08-19 10:39:27,254 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 10:39:27,467 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 10:39:27,481 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 10:39:27,660 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 10:39:27,661 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 10:39:29,067 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 10:39:29,068 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 10:40:49,748 - enhanced_ticket_bot - INFO - 嘗試透過文字連結點擊時間
+2025-08-19 10:40:49,749 - enhanced_ticket_bot - INFO - 透過時間文字尋找場次: 
+2025-08-19 10:40:50,011 - enhanced_ticket_bot - INFO - 已點擊場次連結: //a[contains(normalize-space(.), '')]
+2025-08-19 10:40:53,522 - enhanced_ticket_bot - INFO - 已進入訂票頁面
+2025-08-19 10:40:53,523 - __main__ - INFO - 成功進入 booking.aspx 頁面！
+2025-08-19 10:40:53,523 - __main__ - INFO - 開始測試線上即時付款處理...
+2025-08-19 10:40:53,789 - enhanced_ticket_bot - INFO - 已點擊『線上即時付款』
+2025-08-19 10:41:15,599 - enhanced_ticket_bot - INFO - 已勾選同意條款
+2025-08-19 10:41:16,090 - enhanced_ticket_bot - INFO - 已導向銷售站: https://sales.vscinemas.com.tw/VieShowTicketT2/?agree=on&cinemacode=16&txtSessionId=698846
+2025-08-19 10:41:16,090 - __main__ - INFO - 線上即時付款處理成功！
+2025-08-19 10:41:16,091 - __main__ - INFO - 測試完成，等待 10 秒後關閉瀏覽器...
+2025-08-19 10:41:26,093 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 10:41:28,259 - enhanced_ticket_bot - INFO - 瀏覽器已關閉
+2025-08-19 11:25:51,445 - __main__ - INFO - 開始測試 booking.aspx 頁面處理
+2025-08-19 11:25:51,446 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 11:25:51,446 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 11:25:51,446 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 11:25:51,446 - __main__ - INFO - 目標時間: 
+2025-08-19 11:25:51,447 - __main__ - INFO - 票數: 2
+2025-08-19 11:25:51,481 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 11:25:51,484 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:25:53,042 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:25:53,226 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:25:53,384 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:25:54,668 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:25:54,669 - __main__ - INFO - 開始執行到 booking.aspx 頁面的步驟...
+2025-08-19 11:25:55,224 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 11:25:55,482 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 11:25:55,500 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 11:25:55,662 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 11:25:55,662 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 11:25:56,424 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 11:25:56,424 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 11:27:17,077 - enhanced_ticket_bot - INFO - 嘗試透過文字連結點擊時間
+2025-08-19 11:27:17,077 - enhanced_ticket_bot - INFO - 透過時間文字尋找場次: 
+2025-08-19 11:27:17,077 - enhanced_ticket_bot - WARNING - SHOW_TIME 為空，將智能選擇最佳場次
+2025-08-19 11:27:17,077 - enhanced_ticket_bot - INFO - 嘗試選擇偏好時間區間: 18:00 - 22:00
+2025-08-19 11:27:22,127 - enhanced_ticket_bot - INFO - 選擇第一個可用場次
+2025-08-19 11:27:27,171 - enhanced_ticket_bot - ERROR - 無法找到任何可用場次
+2025-08-19 11:27:27,171 - enhanced_ticket_bot - ERROR - 無法選擇時間: 
+2025-08-19 11:27:27,171 - __main__ - ERROR - 選擇日期和時間失敗
+2025-08-19 11:27:27,171 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:27:29,388 - enhanced_ticket_bot - INFO - 瀏覽器已關閉

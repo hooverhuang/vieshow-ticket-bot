@@ -381,73 +381,158 @@ class FastVieshowTicketBot:
         return False
     
     def select_online_payment(self, max_retries=2):  # 從3次縮短到2次
-        """在 booking.aspx 頁面選擇線上即時付款，勾選同意並送出"""
-        for attempt in range(max_retries):
-            try:
-                self.logger.info(f"正在選擇線上即時付款... (嘗試 {attempt + 1}/{max_retries})")
-                # 確認在 booking 頁
-                if 'booking.aspx' not in self.driver.current_url:
-                    self.logger.warning("目前不在 booking 頁面，等待跳轉...")
-                    time.sleep(1)  # 從2秒縮短到1秒
-                # 點擊票種區的『線上即時付款』錨點
-                link = None
-                for xp in ["//a[@href='#bookNormal']","//a[contains(@class,'icon-vsgeneral')]"]:
-                    els = self.driver.find_elements(By.XPATH, xp)
-                    if els:
-                        link = els[0]
-                        self.logger.info(f"找到『線上即時付款』按鈕: {xp}")
-                        break
-                if link:
-                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", link)
-                    time.sleep(0.1)  # 從0.2秒縮短到0.1秒
-                    self.driver.execute_script("arguments[0].click();", link)
-                    time.sleep(0.5)  # 從1.0秒縮短到0.5秒
-                # 等待 bookNormal 區塊顯示
-                book_normal = None
-                for sel in ["#bookNormal", "div#bookNormal.ticketInfo", "div#bookNormal"]:
-                    els = self.driver.find_elements(By.CSS_SELECTOR, sel)
-                    if els:
-                        book_normal = els[0]
-                        break
-                if book_normal and 'hidden' in (book_normal.get_attribute('class') or ''):
-                    self.logger.info("bookNormal 目前隱藏，嘗試移除 hidden")
-                    self.driver.execute_script("arguments[0].classList.remove('hidden');", book_normal)
-                    time.sleep(0.2)  # 從0.3秒縮短到0.2秒
-                # 勾選同意並送出
-                agree = None
-                for xp in ["//div[@id='bookNormal']//input[@name='agree']","//input[@name='agree']"]:
-                    els = self.driver.find_elements(By.XPATH, xp)
-                    if els:
-                        agree = els[0]
-                        break
-                if agree:
-                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", agree)
-                    time.sleep(0.1)  # 從0.2秒縮短到0.1秒
-                    if not agree.is_selected():
-                        agree.click()
-                        self.logger.info("已勾選同意條款")
-                submit_btn = None
-                for xp in ["//div[@id='bookNormal']//input[@type='submit']","//input[@type='submit' and contains(@value,'前往訂票')]"]:
-                    els = self.driver.find_elements(By.XPATH, xp)
-                    if els:
-                        submit_btn = els[0]
-                        break
-                if submit_btn:
-                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", submit_btn)
-                    time.sleep(0.1)  # 從0.2秒縮短到0.1秒
-                    self.driver.execute_script("arguments[0].click();", submit_btn)
-                    self.logger.info("已點擊前往訂票提交")
-                    time.sleep(1)  # 從2秒縮短到1秒
-                    return True
-                else:
-                    self.logger.warning("找不到提交按鈕，重試...")
-            except Exception as e:
-                self.logger.error(f"選擇線上即時付款失敗: {str(e)}")
-                if attempt < max_retries - 1:
-                    time.sleep(0.8)  # 從1.5秒縮短到0.8秒
+        """在 booking.aspx 頁面選擇線上即時付款（含忙碌遮罩偵測、短輪詢、可配置參數），勾選同意並送出"""
+        try:
+            import time as _t
+
+            def doc_ready(driver) -> bool:
+                try:
+                    return driver.execute_script("return document.readyState") == "complete"
+                except Exception:
+                    return False
+
+            def is_busy_overlay_present() -> bool:
+                try:
+                    return bool(self.driver.execute_script(
+                        """
+                        const txt = (document.body && document.body.innerText) || '';
+                        if (txt.includes('連線中，請稍候') || txt.includes('目前訂票系統較為繁忙')) return true;
+                        const sel = ['#loading', '.loading', '.modal-backdrop', '.ui-blocker', '.spinner', '.overlay'];
+                        for (const s of sel) {
+                            const el = document.querySelector(s);
+                            if (el) {
+                                const style = window.getComputedStyle(el);
+                                if (style && style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0') return true;
+                            }
+                        }
+                        return false;
+                        """))
+                except Exception:
+                    return False
+
+            # 可配置參數
+            busy_max = getattr(Config, 'BOOKING_BUSY_MAX_WAIT_SEC', 2.0)
+            poll = getattr(Config, 'BOOKING_BUSY_POLL_INTERVAL_SEC', 0.1)
+            enable_redirect = getattr(Config, 'BOOKING_ENABLE_DIRECT_REDIRECT', True)
+
+            # 極短等 DOM ready
+            for _ in range(30):
+                if doc_ready(self.driver):
+                    break
+                _t.sleep(0.05)
+
+            # 快速尋找並點擊「線上即時付款」，同時避開忙碌遮罩
+            payment_locators = [
+                (By.XPATH, "//a[@href='#bookNormal']"),
+                (By.XPATH, "//*[contains(normalize-space(.),'線上即時付款')]/ancestor::a[1]"),
+            ]
+            clicked = False
+            deadline = _t.time() + busy_max
+            seen_busy = False
+            while _t.time() < deadline:
+                if is_busy_overlay_present():
+                    if not seen_busy:
+                        self.logger.info("偵測到『連線中/繁忙』遮罩，短暫等待中...")
+                        seen_busy = True
+                    _t.sleep(poll)
                     continue
-                return False
-        return False
+                try:
+                    el = None
+                    for by, xp in payment_locators:
+                        found = self.driver.find_elements(by, xp)
+                        if found:
+                            el = found[0]
+                            break
+                    if el is None:
+                        ok = self.driver.execute_script(
+                            """
+                            const a = document.querySelector("a[href='#bookNormal']") || Array.from(document.querySelectorAll('a')).find(x => x.textContent && x.textContent.includes('線上即時付款'));
+                            if (a) { a.scrollIntoView({block:'center'}); a.click(); return true; }
+                            return false;
+                            """
+                        )
+                        if ok:
+                            clicked = True
+                            break
+                    else:
+                        try:
+                            self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", el)
+                        except Exception:
+                            pass
+                        self.driver.execute_script("arguments[0].click();", el)
+                        clicked = True
+                        break
+                except Exception:
+                    _t.sleep(poll)
+
+            # 確保 bookNormal 區塊可見
+            try:
+                self.driver.execute_script(
+                    """
+                    const bn = document.getElementById('bookNormal');
+                    if (bn) { bn.classList.remove('hidden'); bn.style.display = 'block'; }
+                    const acc = document.querySelector("a[href='#bookNormal']");
+                    if (acc && bn && !bn.classList.contains('in')) { try { acc.click(); } catch (e) {} }
+                    """
+                )
+            except Exception:
+                pass
+
+            # 勾選同意
+            agree = None
+            for xp in ["//div[@id='bookNormal']//input[@name='agree']","//input[@name='agree']","//*[@id='form-validation-field-0']"]:
+                els = self.driver.find_elements(By.XPATH, xp)
+                if els:
+                    agree = els[0]
+                    break
+            if agree:
+                try:
+                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", agree)
+                except Exception:
+                    pass
+                try:
+                    if hasattr(agree, 'is_selected') and not agree.is_selected():
+                        agree.click()
+                    else:
+                        self.driver.execute_script("arguments[0].click();", agree)
+                    self.logger.info("已勾選同意條款")
+                except Exception:
+                    pass
+
+            # 直接導向銷售站（若可行）
+            if enable_redirect:
+                try:
+                    cinemacode = self.driver.execute_script("return (document.querySelector('input[name=cinemacode]')||{}).value || (new URLSearchParams(location.search)).get('cinemacode') || '';")
+                    session_id = self.driver.execute_script("return (document.querySelector('input[name=txtSessionId]')||{}).value || (new URLSearchParams(location.search)).get('txtSessionId') || '';")
+                    if cinemacode and session_id:
+                        url = f"https://sales.vscinemas.com.tw/VieShowTicketT2/?agree=on&cinemacode={cinemacode}&txtSessionId={session_id}"
+                        self.driver.get(url)
+                        self.logger.info(f"已直接導向銷售站: {url}")
+                        return True
+                except Exception:
+                    pass
+
+            # 後備：點擊提交
+            submit_btn = None
+            for xp in ["//div[@id='bookNormal']//input[@type='submit']","//input[@type='submit' and contains(@value,'前往訂票')]"]:
+                els = self.driver.find_elements(By.XPATH, xp)
+                if els:
+                    submit_btn = els[0]
+                    break
+            if submit_btn:
+                try:
+                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", submit_btn)
+                except Exception:
+                    pass
+                self.driver.execute_script("arguments[0].click();", submit_btn)
+                self.logger.info("已點擊前往訂票提交")
+                return True
+
+            self.logger.warning("找不到提交按鈕或未能點擊，將依據重試設定再試一次")
+            return False
+        except Exception as e:
+            self.logger.error(f"選擇線上即時付款失敗: {str(e)}")
+            return False
     
     def wait_for_sales_site(self, max_retries=5):  # 從10次縮短到5次
         """等待跳轉到 sales 子站 VieShowTicketT2"""

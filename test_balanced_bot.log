@@ -1,0 +1,173 @@
+2025-08-19 11:04:43,981 - __main__ - INFO - ⚖️ 開始測試平衡版本的威秀搶票機器人（快速但穩定）
+2025-08-19 11:04:43,981 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 11:04:43,981 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 11:04:43,982 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 11:04:43,982 - __main__ - INFO - 目標時間: 
+2025-08-19 11:04:43,982 - __main__ - INFO - 票數: 2
+2025-08-19 11:04:44,012 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 11:04:44,016 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:04:45,359 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:04:45,530 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:04:45,690 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:04:46,959 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:04:46,959 - __main__ - INFO - 開始平衡版本搶票流程...
+2025-08-19 11:04:46,959 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 11:04:47,221 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 11:04:47,482 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 11:04:47,498 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 11:04:47,624 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 11:04:47,624 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 11:04:48,323 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 11:04:48,324 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 11:05:08,342 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:05:12,413 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001692D6ED310>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/cc2acbb583c459736a14ddc39cfd5485
+2025-08-19 11:05:16,498 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001692D6ECF50>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/cc2acbb583c459736a14ddc39cfd5485
+2025-08-19 11:05:20,592 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001692D6DD350>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/cc2acbb583c459736a14ddc39cfd5485
+2025-08-19 11:05:24,677 - enhanced_ticket_bot - INFO - 瀏覽器已關閉
+2025-08-19 11:06:42,173 - __main__ - INFO - ⚖️ 開始測試平衡版本的威秀搶票機器人（快速但穩定）
+2025-08-19 11:06:42,173 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 11:06:42,173 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 11:06:42,174 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 11:06:42,174 - __main__ - INFO - 目標時間: 
+2025-08-19 11:06:42,174 - __main__ - INFO - 票數: 2
+2025-08-19 11:06:42,203 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 11:06:42,206 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:06:43,611 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:06:43,815 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:06:44,005 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:06:45,220 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:06:45,220 - __main__ - INFO - 開始平衡版本搶票流程...
+2025-08-19 11:06:45,220 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 11:06:45,578 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 11:06:45,823 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 11:06:45,837 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 11:06:45,973 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 11:06:45,973 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 11:06:46,664 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 11:06:46,664 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 11:06:53,967 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:06:58,031 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000028D45791310>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/446382defcc29611ca7b29dd731b85e5
+2025-08-19 11:07:02,116 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000028D45790F50>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/446382defcc29611ca7b29dd731b85e5
+2025-08-19 11:07:06,188 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000028D4577D350>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/446382defcc29611ca7b29dd731b85e5
+2025-08-19 11:07:10,291 - enhanced_ticket_bot - INFO - 瀏覽器已關閉
+2025-08-19 11:15:25,526 - __main__ - INFO - ⚖️ 開始測試平衡版本的威秀搶票機器人（快速但穩定）
+2025-08-19 11:15:25,526 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 11:15:25,527 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 11:15:25,527 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 11:15:25,527 - __main__ - INFO - 目標時間: 
+2025-08-19 11:15:25,527 - __main__ - INFO - 票數: 2
+2025-08-19 11:15:25,556 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 11:15:25,559 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:15:26,751 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:15:26,933 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:15:27,118 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:15:28,310 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:15:28,310 - __main__ - INFO - 開始平衡版本搶票流程...
+2025-08-19 11:15:28,310 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 11:15:28,604 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 11:15:28,860 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 11:15:28,871 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 11:15:28,991 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 11:15:28,992 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 11:15:29,665 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 11:15:29,665 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 11:16:50,372 - enhanced_ticket_bot - INFO - 嘗試透過文字連結點擊時間
+2025-08-19 11:16:50,373 - enhanced_ticket_bot - INFO - 透過時間文字尋找場次: 
+2025-08-19 11:16:50,373 - enhanced_ticket_bot - WARNING - SHOW_TIME 為空，將選擇第一個可用場次
+2025-08-19 11:16:55,419 - enhanced_ticket_bot - ERROR - 無法選擇時間: 
+2025-08-19 11:16:55,419 - __main__ - ERROR - ❌ 平衡版本搶票流程失敗！總耗時: 89.89 秒
+2025-08-19 11:16:58,420 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:17:00,625 - enhanced_ticket_bot - INFO - 瀏覽器已關閉

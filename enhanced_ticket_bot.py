@@ -188,336 +188,417 @@ class EnhancedVieshowTicketBot:
             return False
     
     def select_date_and_time(self):
-        """選擇日期和時間 - 移除等待；若設定偏好時間段，優先選取該範圍場次"""
+        """選擇日期和時間 - 平衡版本，快速但穩定"""
         try:
-            # 先嘗試在 ticket.aspx 的 movieDay 結構直接選日期與時間
+            import re  # 添加 re 模組導入
+            self.logger.info("開始選擇日期和時間")
+            
+            # 先嘗試 movieDay 區塊（較新版本）- 使用 JavaScript 避免 stale element
             try:
-                day_sections = self.driver.find_elements(By.CSS_SELECTOR, "div.movieDay")
-                if day_sections:
-                    import re
-                    def norm_date(s: str) -> str:
-                        nums = re.findall(r"\d+", s or "")
-                        if len(nums) >= 3:
-                            return f"{nums[0]}{int(nums[1]):02d}{int(nums[2]):02d}"
-                        return ""
-                    target_norm = norm_date(config.SHOW_DATE or "")
+                # 短等待確保頁面穩定
+                time.sleep(0.3)
+                
+                # 使用 JavaScript 直接操作 DOM，避免 Selenium 元素引用問題
+                movie_day_result = self.driver.execute_script("""
+                    try {
+                        const daySections = document.querySelectorAll('.movieDay');
+                        if (!daySections || daySections.length === 0) {
+                            return { success: false, reason: 'no_movie_day_sections' };
+                        }
+                        
+                        const targetDate = arguments[0]; // config.SHOW_DATE
+                        const preferredStart = arguments[1]; // PREFERRED_TIME_START
+                        const preferredEnd = arguments[2]; // PREFERRED_TIME_END
+                        const targetTime = arguments[3]; // SHOW_TIME
+                        
+                        console.log('Target date from config:', targetDate);
+                        
+                        // 正規化日期函數 - 修復邏輯
+                        function normDate(dateStr) {
+                            if (!dateStr) return '';
+                            console.log('Normalizing date:', dateStr);
+                            
+                            // 移除星期資訊，如 (六)、(日) 等
+                            const clean = dateStr.replace(/\\([^)]*\\)/g, '').trim();
+                            console.log('After removing weekday:', clean);
+                            
+                            // 支援多種日期格式
+                            let year, month, day;
+                            
+                            // 格式 1: 2025/08/19
+                            const slashMatch = clean.match(/(\\d{4})\\/(\\d{1,2})\\/(\\d{1,2})/);
+                            if (slashMatch) {
+                                year = slashMatch[1];
+                                month = slashMatch[2];
+                                day = slashMatch[3];
+                            } else {
+                                // 格式 2: 2025-08-19
+                                const dashMatch = clean.match(/(\\d{4})-(\\d{1,2})-(\\d{1,2})/);
+                                if (dashMatch) {
+                                    year = dashMatch[1];
+                                    month = dashMatch[2];
+                                    day = dashMatch[3];
+                                } else {
+                                    // 格式 3: 2025.08.19
+                                    const dotMatch = clean.match(/(\\d{4})\\.(\\d{1,2})\\.(\\d{1,2})/);
+                                    if (dotMatch) {
+                                        year = dotMatch[1];
+                                        month = dotMatch[2];
+                                        day = dotMatch[3];
+                                    }
+                                }
+                            }
+                            
+                            if (year && month && day) {
+                                const normalized = year + String(parseInt(month)).padStart(2, '0') + String(parseInt(day)).padStart(2, '0');
+                                console.log('Normalized result:', normalized);
+                                return normalized;
+                            }
+                            
+                            // 備用：提取所有數字
+                            const nums = clean.match(/\\d+/g);
+                            if (nums && nums.length >= 3) {
+                                const result = nums[0] + String(parseInt(nums[1])).padStart(2, '0') + String(parseInt(nums[2])).padStart(2, '0');
+                                console.log('Fallback normalized:', result);
+                                return result;
+                            }
+                            
+                            console.log('Failed to normalize date');
+                            return '';
+                        }
+                        
+                        const targetNorm = normDate(targetDate);
+                        console.log('Target date normalized:', targetNorm);
+                        
+                        // 列出所有可用日期區塊
+                        console.log('Available date blocks:');
+                        for (let i = 0; i < daySections.length; i++) {
+                            const day = daySections[i];
+                            const h4 = day.querySelector('h4');
+                            if (h4) {
+                                const h4Text = h4.textContent.trim();
+                                const h4Norm = normDate(h4Text);
+                                console.log(`  Block ${i+1}: "${h4Text}" -> "${h4Norm}"`);
+                            }
+                        }
+                        
+                        for (let i = 0; i < daySections.length; i++) {
+                            try {
+                                const day = daySections[i];
+                                const h4 = day.querySelector('h4');
+                                if (!h4) continue;
+                                
+                                const h4Text = h4.textContent.trim();
+                                const h4Norm = normDate(h4Text);
+                                console.log('Checking date block', i+1, ':', h4Text, '->', h4Norm);
+                                
+                                // 嚴格匹配：必須完全相等
+                                if (h4Norm !== targetNorm) {
+                                    console.log('  Date mismatch, skipping');
+                                    continue;
+                                }
+                                
+                                console.log('  Date matched! Processing this block...');
+                                
+                                // 尋找場次連結
+                                let links = day.querySelectorAll('ul.bookList li a[href*="booking.aspx"]');
+                                if (links.length === 0) {
+                                    links = day.querySelectorAll('a[href*="booking.aspx"]');
+                                }
+                                if (links.length === 0) {
+                                    links = day.querySelectorAll('a');
+                                }
+                                
+                                console.log('  Found', links.length, 'session links');
+                                
+                                if (links.length === 0) continue;
+                                
+                                // 提取時間函數
+                                function extractTime(txt) {
+                                    const match = txt.match(/(\\d{1,2}:\\d{2})/);
+                                    return match ? match[1] : null;
+                                }
+                                
+                                let chosen = null;
+                                
+                                // 優先選擇偏好時間區間
+                                if (preferredStart && preferredEnd) {
+                                    for (const link of links) {
+                                        const time = extractTime(link.textContent.trim());
+                                        if (time && preferredStart <= time && time <= preferredEnd) {
+                                            chosen = link;
+                                            console.log('Found preferred time session:', time);
+                                            break;
+                                        }
+                                    }
+                                }
+                                
+                                // 其次選擇目標時間
+                                if (!chosen && targetTime) {
+                                    for (const link of links) {
+                                        if (link.textContent.trim() === targetTime) {
+                                            chosen = link;
+                                            break;
+                                        }
+                                    }
+                                }
+                                
+                                // 最後選擇第一個可用
+                                if (!chosen) {
+                                    chosen = links[0];
+                                }
+                                
+                                if (chosen) {
+                                    console.log('Selected session:', chosen.textContent.trim());
+                                    // 點擊場次
+                                    chosen.scrollIntoView({block: 'center'});
+                                    chosen.click();
+                                    return {
+                                        success: true,
+                                        date: h4Text,
+                                        time: chosen.textContent.trim(),
+                                        method: 'movie_day_js'
+                                    };
+                                }
+                            } catch (e) {
+                                console.warn('Error processing date block', i+1, ':', e.message);
+                                continue;
+                            }
+                        }
+                        
+                        return { success: false, reason: 'no_matching_sessions' };
+                    } catch (e) {
+                        return { success: false, reason: 'js_error', error: e.message };
+                    }
+                """, config.SHOW_DATE, getattr(config, 'PREFERRED_TIME_START', ''), getattr(config, 'PREFERRED_TIME_END', ''), config.SHOW_TIME)
+                
+                if movie_day_result and movie_day_result.get('success'):
+                    self.logger.info(f"已透過 JavaScript movieDay 選擇日期與時間: {movie_day_result.get('date')} {movie_day_result.get('time')}")
+                    time.sleep(0.5)
+                    return True
+                else:
+                    self.logger.info(f"JavaScript movieDay 處理結果: {movie_day_result}")
+                    
+            except Exception as e:
+                self.logger.warning(f"JavaScript movieDay 處理失敗: {str(e)}")
 
-                    for day in day_sections:
-                        try:
-                            h4_text = day.find_element(By.TAG_NAME, "h4").text
-                        except Exception:
-                            continue
-                        if norm_date(h4_text) != target_norm:
-                            continue
-
-                        # 在該日期區塊挑時間
-                        links = day.find_elements(By.CSS_SELECTOR, "ul.bookList li a[href*='booking.aspx']")
-                        def extract_time(txt: str) -> str:
-                            m = re.search(r"(\d{1,2}:\d{2})", txt or "")
-                            return m.group(1) if m else None
-
-                        start_pref = (getattr(config, 'PREFERRED_TIME_START', '') or '').strip()
-                        end_pref = (getattr(config, 'PREFERRED_TIME_END', '') or '').strip()
-                        chosen = None
-                        if start_pref and end_pref:
-                            for a in links:
-                                t = extract_time(a.text.strip())
-                                if t and start_pref <= t <= end_pref:
-                                    chosen = a
-                                    break
-                        if not chosen and (config.SHOW_TIME or '').strip():
-                            for a in links:
-                                if a.text.strip() == (config.SHOW_TIME or '').strip():
-                                    chosen = a
-                                    break
-                        if not chosen and links:
-                            chosen = links[0]
-                        if chosen:
-                            try:
-                                self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", chosen)
-                            except Exception:
-                                pass
-                            self.driver.execute_script("arguments[0].click();", chosen)
-                            self.logger.info(f"已透過 movieDay 選擇日期與時間: {h4_text} {chosen.text.strip()}")
-                            return True
-            except Exception:
-                pass
-
-            # 記錄時間下拉內容，用於偵測日期變更後是否已刷新
-            prev_time_inner_html = None
-            try:
-                _time_sel = self.driver.find_element(By.ID, "form-validation-field-3")
-                prev_time_inner_html = _time_sel.get_attribute("innerHTML")
-            except Exception:
-                pass
-            # 日期下拉：優先 #form-validation-field-1 以 value 等值；後備 #form-validation-field-2 以文字等值
+            # 如果 movieDay 失敗，嘗試下拉選單方式
+            self.logger.info("嘗試使用下拉選單方式選擇日期和時間")
+            
+            # 選擇日期
             date_selected = False
             try:
-                date_select_el = self.driver.find_element(By.ID, "form-validation-field-1")
-                if date_select_el.tag_name.lower() == 'select':
-                    sel = Select(date_select_el)
-                    import re
-                    nums = re.findall(r"\d+", (config.SHOW_DATE or ""))
-                    y = nums[0] if len(nums) >= 3 else None
-                    mm = nums[1] if len(nums) >= 3 else None
-                    dd = nums[2] if len(nums) >= 3 else None
-                    if y and mm and dd:
-                        target_value = f"{y}/{str(int(mm)).zfill(2)}/{str(int(dd)).zfill(2)}"
-                        # 條件等待：目標 value 出現在選單中（避免還未載入完成）
-                        try:
-                            def _has_target_value(drv):
-                                try:
-                                    el = drv.find_element(By.ID, "form-validation-field-1")
-                                    if el.tag_name.lower() != 'select':
-                                        return False
-                                    opts = el.find_elements(By.TAG_NAME, 'option')
-                                    return any((o.get_attribute('value') or '').strip() == target_value for o in opts)
-                                except Exception:
-                                    return False
-                            WebDriverWait(self.driver, 2).until(_has_target_value)
-                        except Exception:
-                            pass
-                        # 優先用 jQuery 設值後觸發 change；失敗再用 select_by_value
-                        try:
-                            self.driver.execute_script(
-                                "if(window.jQuery){jQuery(arguments[0]).val(arguments[1]).change();} else {arguments[0].value=arguments[1]; arguments[0].dispatchEvent(new Event('change'));}",
-                                date_select_el,
-                                target_value,
-                            )
-                            date_selected = True
-                            self.logger.info(f"已選擇日期(下拉 value via JS): {target_value}")
-                        except Exception:
-                            try:
-                                sel.select_by_value(target_value)
-                                try:
-                                    self.driver.execute_script("arguments[0].dispatchEvent(new Event('change'));", date_select_el)
-                                except Exception:
-                                    pass
-                                date_selected = True
-                                self.logger.info(f"已選擇日期(下拉 value/select): {target_value}")
-                            except Exception:
-                                pass
-            except Exception:
-                pass
-            if not date_selected:
-                try:
-                    date_select_el = self.driver.find_element(By.ID, "form-validation-field-2")
-                    if date_select_el.tag_name.lower() == 'select':
-                        sel = Select(date_select_el)
-                        def normalize_date_text(s: str):
-                            import re
-                            s = (s or '').strip()
-                            s = re.sub(r"\([^)]*\)", "", s)
-                            s = s.replace(" ", "")
-                            m = re.findall(r"\d+", s)
-                            y = m[0] if len(m) >= 3 else None
-                            mm = m[1] if len(m) >= 3 else (m[0] if len(m) == 2 else None)
-                            dd = m[2] if len(m) >= 3 else (m[1] if len(m) == 2 else None)
-                            if y and mm and dd:
-                                mm = mm.zfill(2)
-                                dd = dd.zfill(2)
-                                return f"{y}{mm}{dd}"
-                            return None
-                        target_norm = normalize_date_text(config.SHOW_DATE or "")
-                        picked = False
-                        if target_norm:
-                            for opt in sel.options:
-                                txt = (opt.text or '').strip()
-                                if normalize_date_text(txt) == target_norm:
-                                    sel.select_by_visible_text(opt.text)
-                                    picked = True
-                                    self.logger.info(f"已選擇日期(下拉等值): {txt}")
-                                    break
-                        if picked:
-                            try:
-                                self.driver.execute_script("arguments[0].dispatchEvent(new Event('change'));", date_select_el)
-                            except Exception:
-                                pass
-                            date_selected = True
-                except Exception:
-                    pass
-
-            # 選擇日期（產生多種日期表示，移除(三)等星期，嘗試多種格式）
-            raw = (config.SHOW_DATE or "").strip()
-            base = raw.split(" ")[0]
-            base = base.split("(")[0].strip().rstrip(")")
-
-            # 拆解數字
-            yyyy, mm, dd = None, None, None
-            digits = ''.join(ch for ch in base if ch.isdigit())
-            if len(digits) >= 8:
-                yyyy, mm, dd = digits[0:4], digits[4:6], digits[6:8]
-            else:
-                # 嘗試以常見分隔符拆分
-                for sep in ["/", "-", "."]:
-                    if sep in base:
-                        parts = base.split(sep)
-                        if len(parts) == 3:
-                            yyyy, mm, dd = parts[0], parts[1], parts[2]
-                        elif len(parts) == 2:
-                            mm, dd = parts[0], parts[1]
-                        break
-
-            variants = set()
-            if yyyy and mm and dd:
-                mm2 = str(int(mm))
-                dd2 = str(int(dd))
-                variants.update({
-                    f"{yyyy}/{mm}/{dd}", f"{yyyy}-{mm}-{dd}", f"{yyyy}.{mm}.{dd}",
-                    f"{yyyy}/{mm2}/{dd2}", f"{yyyy}-{mm2}-{dd2}",
-                    f"{mm}/{dd}", f"{mm2}/{dd2}", f"{mm}-{dd}", f"{mm2}-{dd2}",
-                    f"{yyyy}年{mm}月{dd}日", f"{yyyy}年{mm2}月{dd2}日",
-                })
-                # data-date 常見格式: yyyymmdd
-                variants.add(f"{yyyy}{mm}{dd}")
-            elif mm and dd:
-                mm2 = str(int(mm))
-                dd2 = str(int(dd))
-                variants.update({f"{mm}/{dd}", f"{mm2}/{dd2}", f"{mm}-{dd}", f"{mm2}-{dd2}", f"{mm}月{dd}日", f"{mm2}月{dd2}日"})
-
-            # 加入原始字串與去除星期的 base
-            if raw:
-                variants.add(raw)
-            if base and base != raw:
-                variants.add(base)
-
-            # 若精準下拉未選到，視為失敗（避免誤選其他日期）
-            if not date_selected:
-                self.logger.error(f"未能在下拉中精準選到日期: {config.SHOW_DATE}")
-                return False
-            
-            # 等待時間下拉完成刷新（條件等待，而非固定 sleep）
-            try:
-                def _time_dropdown_refreshed(drv):
+                # 尋找日期選擇器
+                date_selectors = [
+                    "select[name*='date']", "select[id*='date']", ".date-select", "[class*='date']",
+                    "select[name*='Date']", "select[id*='Date']", "#form-validation-field-1", "#form-validation-field-2"
+                ]
+                
+                for selector in date_selectors:
                     try:
-                        el = drv.find_element(By.ID, "form-validation-field-3")
-                        inner = el.get_attribute("innerHTML")
-                        return inner != prev_time_inner_html
+                        date_elements = self.driver.find_elements(By.CSS_SELECTOR, selector)
+                        if date_elements:
+                            date_element = date_elements[0]
+                            select = Select(date_element)
+                            for option in select.options:
+                                option_text = option.text.strip()
+                                option_value = option.get_attribute('value') or ''
+                                
+                                # 移除星期資訊進行比較
+                                clean_option_text = re.sub(r'\([^)]*\)', '', option_text).strip()
+                                clean_show_date = re.sub(r'\([^)]*\)', '', config.SHOW_DATE).strip()
+                                
+                                if (clean_show_date in clean_option_text or 
+                                    clean_show_date in option_value or
+                                    config.SHOW_DATE in option_text or 
+                                    config.SHOW_DATE in option_value):
+                                    select.select_by_visible_text(option.text)
+                                    self.logger.info(f"選擇日期: {option.text}")
+                                    # 短等待確保選擇完成
+                                    time.sleep(0.3)
+                                    date_selected = True
+                                    break
+                            if date_selected:
+                                break
                     except Exception:
-                        return False
-                WebDriverWait(self.driver, 3).until(_time_dropdown_refreshed)
-                self.logger.info("時間下拉已刷新")
-            except Exception:
-                pass
-            
+                        continue
+            except Exception as e:
+                self.logger.warning(f"日期選擇失敗: {str(e)}")
+
             # 選擇時間
             time_selected = False
-            # 先試時間下拉（#form-validation-field-3）
             try:
-                time_select_el = self.driver.find_element(By.ID, "form-validation-field-3")
-                if time_select_el.tag_name.lower() == 'select':
-                    sel_t = Select(time_select_el)
-                    start_pref = (getattr(config, 'PREFERRED_TIME_START', '') or '').strip()
-                    end_pref = (getattr(config, 'PREFERRED_TIME_END', '') or '').strip()
-                    def extract_hhmm(text):
-                        import re
-                        m = re.search(r"(\d{1,2}:\d{2})", text or '')
-                        return m.group(1) if m else None
-                    if start_pref and end_pref:
-                        for opt in sel_t.options:
-                            hhmm = extract_hhmm(opt.text)
-                            if hhmm and start_pref <= hhmm <= end_pref:
-                                sel_t.select_by_visible_text(opt.text)
-                                try:
-                                    self.driver.execute_script("arguments[0].dispatchEvent(new Event('change'));", time_select_el)
-                                except Exception:
-                                    pass
-                                self.logger.info(f"已選擇偏好時間段場次: {opt.text}")
-                                time_selected = True
+                # 尋找時間選擇器
+                time_selectors = [
+                    "select[name*='time']", "select[name*='Time']", "select[name*='session']", "select[name*='Session']",
+                    "select[id*='time']", "select[id*='Time']", "select[id*='session']", "select[id*='Session']",
+                    "#form-validation-field-3"
+                ]
+                
+                for selector in time_selectors:
+                    try:
+                        time_elements = self.driver.find_elements(By.CSS_SELECTOR, selector)
+                        if time_elements:
+                            time_element = time_elements[0]
+                            select = Select(time_element)
+                            for option in select.options:
+                                if config.SHOW_TIME in option.text:
+                                    select.select_by_visible_text(option.text)
+                                    self.logger.info(f"選擇時間: {option.text}")
+                                    # 短等待確保選擇完成
+                                    time.sleep(0.3)
+                                    time_selected = True
+                                    break
+                            if time_selected:
                                 break
-                    if not time_selected and (config.SHOW_TIME or '').strip():
-                        for opt in sel_t.options:
-                            if (config.SHOW_TIME or '').strip() in (opt.text or ''):
-                                sel_t.select_by_visible_text(opt.text)
-                                try:
-                                    self.driver.execute_script("arguments[0].dispatchEvent(new Event('change'));", time_select_el)
-                                except Exception:
-                                    pass
-                                self.logger.info(f"已選擇指定時間: {opt.text}")
-                                time_selected = True
-                                break
-            except Exception:
-                pass
-            # 若設定偏好時間段，優先尋找該範圍 (含邊界)
-            try:
-                start = config.PREFERRED_TIME_START
-                end = config.PREFERRED_TIME_END
-                if start and end:
-                    # 抓出頁面所有可能時間連結，格式抓 HH:MM
-                    all_time_links = self.driver.find_elements(By.XPATH, "//a[normalize-space(string())!='']")
-                    def in_range(txt: str) -> bool:
-                        import re
-                        m = re.search(r"(\d{1,2}:\d{2})", txt)
-                        if not m:
-                            return False
-                        t = m.group(1)
-                        return start <= t <= end
-                    for a in all_time_links:
-                        try:
-                            text = (a.text or '').strip()
-                            if in_range(text):
-                                self.driver.execute_script("arguments[0].click();", a)
-                                self.logger.info(f"已選擇偏好時間區間的場次: {text}")
-                                time_selected = True
-                                break
-                        except Exception:
-                            continue
-            except Exception:
-                pass
+                    except Exception:
+                        continue
+            except Exception as e:
+                self.logger.warning(f"時間選擇失敗: {str(e)}")
 
-            # 若未選到偏好時間段，再按 SHOW_TIME 指定時間選
+            # 如果下拉選單都失敗，嘗試文字連結點擊
             if not time_selected:
-                t = (config.SHOW_TIME or '').strip()
-                t_compact = t.replace(':', '')
-                time_variants = {t}
-                if t_compact:
-                    time_variants.add(t_compact)
-                # 常見在 data-time、data-session 屬性
-                time_attr_templates = [
-                    "//*[@data-time='{kw}']",
-                    "//*[@data-session='{kw}']",
-                    "//*[@data-value='{kw}']",
-                    "//*[@value='{kw}']",
-                ]
-                time_text_templates = [
-                    "//a[contains(normalize-space(.), '{kw}')]",
-                    "//button[contains(normalize-space(.), '{kw}')]",
-                    "//option[contains(normalize-space(.), '{kw}')]",
-                    "//*[self::span or self::div][contains(normalize-space(.), '{kw}')]/ancestor::a[1]",
-                    "//li[.//a[contains(normalize-space(.), '{kw}')]]//a[contains(normalize-space(.), '{kw}')]",
-                ]
-                for kw in list(time_variants):
-                    for tpl in time_attr_templates:
-                        xp = tpl.format(kw=kw)
-                        els = self.driver.find_elements(By.XPATH, xp)
-                        if els:
-                            self.driver.execute_script("arguments[0].click();", els[0])
-                            time_selected = True
-                            self.logger.info(f"已選擇時間(attr): {kw}")
-                            break
-                    if time_selected:
-                        break
-                if not time_selected:
-                    for kw in list(time_variants):
-                        for tpl in time_text_templates:
-                            xp = tpl.format(kw=kw)
-                            els = self.driver.find_elements(By.XPATH, xp)
-                            if els:
-                                self.driver.execute_script("arguments[0].click();", els[0])
-                                time_selected = True
-                                self.logger.info(f"已選擇時間(text): {kw}")
-                                break
-                        if time_selected:
-                            break
-            
+                self.logger.info("嘗試透過文字連結點擊時間")
+                if self.select_show_time_by_text():
+                    time_selected = True
+
             if not time_selected:
-                self.logger.error(f"找不到時間: {config.SHOW_TIME}，嘗試關鍵字: {list(time_variants)}")
+                self.logger.error(f"無法選擇時間: {config.SHOW_TIME}")
                 return False
-            
+
+            # 短等待確保所有選擇完成
+            time.sleep(0.5)
             return True
             
         except Exception as e:
             self.logger.error(f"選擇日期和時間失敗: {str(e)}")
+            return False
+
+    def select_show_time_by_text(self):
+        """透過時間文字點擊場次（強化版：多種場次格式 + 短輪詢 + data-href/onclick 支援）"""
+        try:
+            import re
+            import time as _t
+            self.logger.info(f"透過時間文字尋找場次: {config.SHOW_TIME}")
+
+            preferred_start = (getattr(config, 'PREFERRED_TIME_START', '') or '').strip()
+            preferred_end = (getattr(config, 'PREFERRED_TIME_END', '') or '').strip()
+            target_time = (config.SHOW_TIME or '').strip()
+
+            # 短輪詢等待場次渲染（最多 ~6 秒）
+            deadline = _t.time() + 6.0
+            while _t.time() < deadline:
+                candidates = []
+                # 1) 直接 booking.aspx 連結
+                selectors = [
+                    "a[href*='booking.aspx']",
+                    "button[href*='booking.aspx']",
+                    "a[data-href*='booking.aspx']",
+                    "button[data-href*='booking.aspx']",
+                    "[onclick*='booking.aspx']",
+                    "ul.bookList li a",
+                    ".timeTable a, .timeTable button",
+                    ".session a, .session button",
+                ]
+                for sel in selectors:
+                    try:
+                        elements = self.driver.find_elements(By.CSS_SELECTOR, sel) if '[' in sel or '.' in sel or sel.startswith('#') else []
+                        # 對於含有 booking.aspx 的 onclick 需要用 XPath
+                        if sel == "[onclick*='booking.aspx']":
+                            elements = self.driver.find_elements(By.XPATH, "//*[@onclick and contains(., 'booking.aspx')]")
+                        candidates.extend(elements)
+                    except Exception:
+                        continue
+
+                # 2) 最後手段：任何看起來像時間的 a/button/span（包含冒號）
+                if not candidates:
+                    try:
+                        maybe_time_nodes = self.driver.find_elements(By.XPATH, "//a[contains(.,':')] | //button[contains(.,':')] | //span[contains(.,':')]/ancestor::a[1]")
+                        candidates.extend(maybe_time_nodes)
+                    except Exception:
+                        pass
+
+                # 過濾有效候選（可見/可點）
+                filtered = []
+                for el in candidates:
+                    try:
+                        if not el or not el.is_displayed():
+                            continue
+                        txt = (el.text or '').strip()
+                        # 抽取時間
+                        m = re.search(r"(\d{1,2}:\d{2})", txt)
+                        time_str = m.group(1) if m else ''
+                        filtered.append((el, txt, time_str))
+                    except Exception:
+                        continue
+
+                if filtered:
+                    # 依優先順序挑選
+                    chosen = None
+                    if target_time:
+                        for el, txt, tstr in filtered:
+                            if target_time == txt or target_time == tstr or target_time in txt:
+                                chosen = (el, txt, tstr)
+                                break
+                    if not chosen and preferred_start and preferred_end:
+                        for el, txt, tstr in filtered:
+                            if tstr and preferred_start <= tstr <= preferred_end:
+                                chosen = (el, txt, tstr)
+                                break
+                    if not chosen:
+                        chosen = filtered[0]
+
+                    el, txt, tstr = chosen
+                    try:
+                        self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", el)
+                    except Exception:
+                        pass
+
+                    # 若有 data-href 或 onclick 帶 URL，優先直接導向
+                    href = ''
+                    data_href = ''
+                    onclick = ''
+                    try:
+                        href = (el.get_attribute('href') or '').strip()
+                        data_href = (el.get_attribute('data-href') or '').strip()
+                        onclick = (el.get_attribute('onclick') or '').strip()
+                    except Exception:
+                        pass
+
+                    url_to_go = ''
+                    if data_href and 'booking.aspx' in data_href:
+                        url_to_go = data_href
+                    elif onclick and 'booking.aspx' in onclick:
+                        m2 = re.search(r"(https?://[^'\"]*booking\.aspx[^'\"]*)", onclick)
+                        if m2:
+                            url_to_go = m2.group(1)
+                    elif href and 'booking.aspx' in href:
+                        url_to_go = href
+
+                    if url_to_go:
+                        self.driver.get(url_to_go)
+                        self.logger.info(f"已直接導向場次 URL: {url_to_go}")
+                        return True
+
+                    # 否則嘗試點擊
+                    try:
+                        el.click()
+                    except Exception:
+                        try:
+                            self.driver.execute_script("arguments[0].click();", el)
+                        except Exception:
+                            pass
+                    self.logger.info(f"已點擊場次: text='{txt}' time='{tstr}'")
+                    _t.sleep(0.2)
+                    return True
+
+                # 若沒有候選，短暫等待後重試（處理動態渲染/避免 stale）
+                _t.sleep(0.1)
+
+            self.logger.error("無法找到任何可用場次（已短輪詢等待）")
+            return False
+        except Exception as e:
+            self.logger.error(f"透過文字點擊時間失敗: {str(e)}")
             return False
     
     def select_seats(self):
@@ -570,93 +651,202 @@ class EnhancedVieshowTicketBot:
             return False
     
     def select_online_payment(self):
-        """選擇線上即時付款（顯性等待 + 防隱藏展開）"""
+        """選擇線上即時付款（智能快取版：忙碌偵測 + 短輪詢 + 分段計時，可配置）"""
         try:
-            # 1) 點擊「線上即時付款」
+            import time as _t
+            t0 = _t.time()
+
+            def doc_ready(driver) -> bool:
+                try:
+                    return driver.execute_script("return document.readyState") == "complete"
+                except Exception:
+                    return False
+
+            # 0) 極短時間內等 DOM ready（最多 ~1.5 秒，50ms 間隔）
+            # 使用可配置的遮罩等待上限與間隔
+            max_busy_wait = getattr(config, 'BOOKING_BUSY_MAX_WAIT_SEC', 2.0)
+            busy_poll_interval = getattr(config, 'BOOKING_BUSY_POLL_INTERVAL_SEC', 0.1)
+
+            # 以 50ms 間隔等 DOM ready（最多 ~1.5 秒）
+            for _ in range(30):
+                if doc_ready(self.driver):
+                    break
+                _t.sleep(0.05)
+
+            # 忙碌/遮罩偵測：連線中、系統繁忙、loading 遮罩等
+            def is_busy_overlay_present() -> bool:
+                try:
+                    return bool(self.driver.execute_script(
+                        """
+                        const txt = (document.body && document.body.innerText) || '';
+                        if (txt.includes('連線中，請稍候') || txt.includes('目前訂票系統較為繁忙')) return true;
+                        const sel = ['#loading', '.loading', '.modal-backdrop', '.ui-blocker', '.spinner', '.overlay'];
+                        for (const s of sel) {
+                            const el = document.querySelector(s);
+                            if (el) {
+                                const style = window.getComputedStyle(el);
+                                if (style && style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0') return true;
+                            }
+                        }
+                        return false;
+                        """))
+                except Exception:
+                    return False
+
+            # 1) 迅速、連續嘗試點擊「線上即時付款」，避免長等待
             payment_locators = [
-                (By.XPATH, "/html/body/article/section/div[3]/ul/li[1]/a"),
                 (By.XPATH, "//a[@href='#bookNormal']"),
-                (By.XPATH, "//*[contains(normalize-space(.),'線上即時付款')][self::a or self::span or self::div]/ancestor::a[1]"),
+                (By.XPATH, "//*[contains(normalize-space(.),'線上即時付款')]/ancestor::a[1]"),
             ]
             clicked_payment = False
-            for by, xp in payment_locators:
-                try:
-                    el = self.wait.until(EC.element_to_be_clickable((by, xp)))
-                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", el)
-                    time.sleep(0.2)
-                    self.driver.execute_script("arguments[0].click();", el)
-                    clicked_payment = True
-                    self.logger.info("已點擊『線上即時付款』")
-                    break
-                except Exception:
+            seen_busy_log = False
+            # 依設定在遮罩存在時短輪詢，總上限 max_busy_wait 秒
+            deadline = _t.time() + max_busy_wait
+            while _t.time() < deadline:
+                if is_busy_overlay_present():
+                    if not seen_busy_log:
+                        self.logger.info("偵測到『連線中/繁忙』遮罩，短暫等待中...")
+                        seen_busy_log = True
+                    _t.sleep(busy_poll_interval)
                     continue
+                try:
+                    el = None
+                    for by, xp in payment_locators:
+                        found = self.driver.find_elements(by, xp)
+                        if found:
+                            el = found[0]
+                            break
+                    if el is None:
+                        # 後備（直接用 JS 嘗試觸發）
+                        ok = self.driver.execute_script(
+                            """
+                            const a = document.querySelector("a[href='#bookNormal']") || Array.from(document.querySelectorAll('a')).find(x => x.textContent && x.textContent.includes('線上即時付款'));
+                            if (a) { a.scrollIntoView({block:'center'}); a.click(); return true; }
+                            return false;
+                            """
+                        )
+                        if ok:
+                            clicked_payment = True
+                            break
+                    else:
+                        try:
+                            self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", el)
+                        except Exception:
+                            pass
+                        self.driver.execute_script("arguments[0].click();", el)
+                        clicked_payment = True
+                        break
+                except Exception:
+                    _t.sleep(busy_poll_interval)
+            t_click = _t.time()
+            if clicked_payment:
+                self.logger.info(f"已點擊『線上即時付款』，耗時 {(t_click - t0)*1000:.0f} ms")
+            else:
+                self.logger.warning("未能快速點擊到『線上即時付款』，後續仍嘗試進行")
 
-            # 2) 確保 bookNormal 區塊可見
+            # 2) 確保 bookNormal 區塊可見（必要時強制打開）
             try:
-                bn = self.wait.until(EC.presence_of_element_located((By.ID, "bookNormal")))
-                # 若被隱藏，強制顯示
-                if 'hidden' in (bn.get_attribute('class') or ''):
-                    self.driver.execute_script("arguments[0].classList.remove('hidden'); arguments[0].style.display='block';", bn)
-                self.wait.until(EC.visibility_of(bn))
+                self.driver.execute_script(
+                    """
+                    const bn = document.getElementById('bookNormal');
+                    if (bn) { bn.classList.remove('hidden'); bn.style.display = 'block'; }
+                    const acc = document.querySelector("a[href='#bookNormal']");
+                    if (acc && bn && !bn.classList.contains('in')) { try { acc.click(); } catch (e) {} }
+                    """
+                )
             except Exception:
                 pass
 
-            # 3) 勾選同意
+            # 3) 勾選同意（快速重試）
+            t2_start = _t.time()
             agree_candidates = [
-                (By.XPATH, "//*[@id='form-validation-field-0']"),
                 (By.NAME, "agree"),
+                (By.XPATH, "//*[@id='form-validation-field-0']"),
             ]
-            for by, sel in agree_candidates:
+            agreed = False
+            for _ in range(15):  # 最長 ~1.5 秒
                 try:
-                    chk = self.wait.until(EC.element_to_be_clickable((by, sel)))
+                    chk = None
+                    for by, sel in agree_candidates:
+                        els = self.driver.find_elements(by, sel)
+                        if els:
+                            chk = els[0]
+                            break
+                    if chk is None:
+                        _t.sleep(0.1)
+                        continue
                     if hasattr(chk, 'is_selected') and not chk.is_selected():
                         chk.click()
                     else:
                         self.driver.execute_script("arguments[0].click();", chk)
-                    self.logger.info("已勾選同意條款")
+                    agreed = True
                     break
                 except Exception:
-                    continue
+                    _t.sleep(0.1)
+            if agreed:
+                self.logger.info(f"已勾選同意條款，耗時 {( _t.time() - t2_start)*1000:.0f} ms")
+            else:
+                self.logger.warning("未能快速勾選同意條款（可能已預設為勾選或 UI 延遲）")
 
-            # 4) 嘗試直接帶參數導向（若欄位就緒）
+            # 4) 優先直接導向銷售站（若資料齊全）
             try:
-                cinemacode = self.driver.execute_script("return (document.querySelector('input[name=cinemacode]')||{}).value || (new URLSearchParams(location.search)).get('cinemacode') || '';")
-                session_id = self.driver.execute_script("return (document.querySelector('input[name=txtSessionId]')||{}).value || (new URLSearchParams(location.search)).get('txtSessionId') || '';")
-                if cinemacode and session_id:
-                    url = f"https://sales.vscinemas.com.tw/VieShowTicketT2/?agree=on&cinemacode={cinemacode}&txtSessionId={session_id}"
-                    self.driver.get(url)
-                    self.logger.info(f"已導向銷售站: {url}")
-                    return True
+                if getattr(config, 'BOOKING_ENABLE_DIRECT_REDIRECT', True):
+                    cinemacode = self.driver.execute_script("return (document.querySelector('input[name=cinemacode]')||{}).value || (new URLSearchParams(location.search)).get('cinemacode') || '';")
+                    session_id = self.driver.execute_script("return (document.querySelector('input[name=txtSessionId]')||{}).value || (new URLSearchParams(location.search)).get('txtSessionId') || '';")
+                    if cinemacode and session_id:
+                        url = f"https://sales.vscinemas.com.tw/VieShowTicketT2/?agree=on&cinemacode={cinemacode}&txtSessionId={session_id}"
+                        self.driver.get(url)
+                        self.logger.info(f"已直接導向銷售站: {url}")
+                        return True
             except Exception:
                 pass
 
-            # 5) 按『前往訂票』
+            # 5) 點擊提交（短輪詢，避免長等待）
+            t3_start = _t.time()
             submit_locators = [
-                (By.XPATH, "//*[@id='checkform']/section/input[1]"),
                 (By.XPATH, "//div[@id='bookNormal']//input[@type='submit']"),
                 (By.XPATH, "//input[@type='submit']"),
             ]
-            for by, xp in submit_locators:
+            submitted = False
+            for _ in range(20):  # 最長 ~2 秒
+                if is_busy_overlay_present():
+                    _t.sleep(0.1)
+                    continue
                 try:
-                    btn = self.wait.until(EC.element_to_be_clickable((by, xp)))
-                    self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", btn)
-                    time.sleep(0.2)
+                    btn = None
+                    for by, xp in submit_locators:
+                        els = self.driver.find_elements(by, xp)
+                        if els:
+                            btn = els[0]
+                            break
+                    if btn is None:
+                        _t.sleep(0.1)
+                        continue
+                    try:
+                        self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", btn)
+                    except Exception:
+                        pass
                     self.driver.execute_script("arguments[0].click();", btn)
-                    self.logger.info("已點擊『前往訂票』")
+                    submitted = True
                     break
                 except Exception:
-                    continue
+                    _t.sleep(0.1)
+            if submitted:
+                self.logger.info(f"已點擊『前往訂票』，耗時 {( _t.time() - t3_start)*1000:.0f} ms")
 
-            # 6) 等待跳到 sales 子站或新視窗
+            # 6) 等待跳轉（最短可行，避免白等）
+            t_nav = _t.time()
             try:
-                self.wait.until(lambda d: 'sales.vscinemas.com.tw' in d.current_url or 'VieShowTicketT2' in d.current_url or len(d.window_handles) > 1)
-                # 若有新分頁，切換
+                nav_wait = getattr(config, 'BOOKING_NAV_WAIT_SEC', 3.0)
+                WebDriverWait(self.driver, max(1, int(nav_wait))).until(lambda d: 'sales.vscinemas.com.tw' in d.current_url or 'VieShowTicketT2' in d.current_url or len(d.window_handles) > 1)
                 if len(self.driver.window_handles) > 1:
                     self.driver.switch_to.window(self.driver.window_handles[-1])
+                self.logger.info(f"完成 booking.aspx → 銷售站 跳轉，耗時 {( _t.time() - t_nav)*1000:.0f} ms；本段總耗時 {( _t.time() - t0):.2f} 秒")
                 return True
             except Exception:
-                return clicked_payment
-            
+                self.logger.warning("未偵測到跳轉完成，可能由網站延遲或已在同視窗開啟。")
+                return clicked_payment or submitted
+
         except Exception as e:
             self.logger.error(f"選擇線上即時付款失敗: {str(e)}")
             return False

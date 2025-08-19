@@ -1,0 +1,116 @@
+2025-08-19 10:30:05,986 - __main__ - INFO - 開始測試最終修復後的威秀搶票機器人
+2025-08-19 10:30:05,986 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 10:30:05,987 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 10:30:05,987 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 10:30:05,987 - __main__ - INFO - 目標時間: 
+2025-08-19 10:30:05,987 - __main__ - INFO - 票數: 2
+2025-08-19 10:30:06,016 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 10:30:06,019 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 10:30:07,280 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:30:07,758 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:30:08,702 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 10:30:09,895 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 10:30:09,896 - __main__ - INFO - 開始搶票流程...
+2025-08-19 10:30:09,896 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 10:30:11,411 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 10:30:11,607 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 10:30:11,616 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 10:30:11,801 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 10:30:11,801 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 10:30:13,233 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 10:30:13,234 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 10:30:47,942 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001626D048E10>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/71af8c700c665d02a3206fd36fd4b2f7/elements
+2025-08-19 10:30:52,018 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001626D032190>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/71af8c700c665d02a3206fd36fd4b2f7/elements
+2025-08-19 10:30:54,082 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 10:30:58,162 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001626D02BD10>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/71af8c700c665d02a3206fd36fd4b2f7
+2025-08-19 10:31:02,227 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001626CFF2AD0>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/71af8c700c665d02a3206fd36fd4b2f7
+2025-08-19 10:31:06,314 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001626CFF2CF0>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/71af8c700c665d02a3206fd36fd4b2f7
+2025-08-19 10:31:10,386 - enhanced_ticket_bot - INFO - 瀏覽器已關閉
+2025-08-19 10:33:03,708 - __main__ - INFO - 開始測試最終修復後的威秀搶票機器人
+2025-08-19 10:33:03,709 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 10:33:03,709 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 10:33:03,709 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 10:33:03,709 - __main__ - INFO - 目標時間: 
+2025-08-19 10:33:03,709 - __main__ - INFO - 票數: 2
+2025-08-19 10:33:03,743 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 10:33:03,747 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 10:33:04,947 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:33:05,434 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:33:05,648 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 10:33:06,838 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 10:33:06,838 - __main__ - INFO - 開始搶票流程...
+2025-08-19 10:33:06,838 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 10:33:07,799 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 10:33:08,219 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 10:33:08,236 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 10:33:08,448 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 10:33:08,448 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 10:33:09,902 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: stale element reference: stale element not found
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf95901]
+	(No symbol) [0x0xf949f0]
+	(No symbol) [0x0xf8b0d2]
+	(No symbol) [0x0xf895ca]
+	(No symbol) [0x0xf8c94a]
+	(No symbol) [0x0xf8c9c7]
+	(No symbol) [0x0xfc75be]
+	(No symbol) [0x0xff13dc]
+	(No symbol) [0x0xfc1ff4]
+	(No symbol) [0x0xff1654]
+	(No symbol) [0x0x10126ea]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 10:33:09,902 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 10:34:20,989 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 10:34:25,089 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000029A196291D0>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/8855c2947e5e8288ba7ea3b03a1a8d19
+2025-08-19 10:34:29,174 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000029A19628E10>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/8855c2947e5e8288ba7ea3b03a1a8d19
+2025-08-19 10:34:33,254 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000029A1961D480>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/8855c2947e5e8288ba7ea3b03a1a8d19
+2025-08-19 10:34:37,334 - enhanced_ticket_bot - INFO - 瀏覽器已關閉

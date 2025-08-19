@@ -1,0 +1,18 @@
+2025-08-19 11:30:15,032 - __main__ - INFO - 建立 WebDriver...
+2025-08-19 11:30:15,065 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:30:16,268 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:30:16,467 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:30:16,641 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:30:17,761 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:30:17,762 - __main__ - INFO - 打開 booking.aspx: https://www.vscinemas.com.tw/vsTicketing/ticketing/booking.aspx?cinemacode=16&txtSessionId=698846
+2025-08-19 11:30:18,032 - __main__ - INFO - 開始執行 select_online_payment() ...
+2025-08-19 11:30:18,068 - enhanced_ticket_bot - INFO - 偵測到『連線中/繁忙』遮罩，短暫等待中...
+2025-08-19 11:30:20,165 - enhanced_ticket_bot - WARNING - 未能快速點擊到『線上即時付款』，後續仍嘗試進行
+2025-08-19 11:30:20,283 - enhanced_ticket_bot - INFO - 已勾選同意條款，耗時 101 ms
+2025-08-19 11:30:20,643 - enhanced_ticket_bot - INFO - 已直接導向銷售站: https://sales.vscinemas.com.tw/VieShowTicketT2/?agree=on&cinemacode=16&txtSessionId=698846
+2025-08-19 11:30:20,643 - __main__ - INFO - 載入頁面耗時: 0.27 秒
+2025-08-19 11:30:20,644 - __main__ - INFO - 選擇線上即時付款耗時: 2.61 秒
+2025-08-19 11:30:20,644 - __main__ - INFO - 總耗時: 2.88 秒
+2025-08-19 11:30:20,644 - __main__ - INFO - 結果: 成功
+2025-08-19 11:30:20,644 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:30:22,763 - enhanced_ticket_bot - INFO - 瀏覽器已關閉

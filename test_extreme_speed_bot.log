@@ -1,0 +1,97 @@
+2025-08-19 11:01:13,656 - __main__ - INFO - ⚡ 開始測試極限速度版本的威秀搶票機器人（零等待）
+2025-08-19 11:01:13,656 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 11:01:13,657 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 11:01:13,657 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 11:01:13,657 - __main__ - INFO - 目標時間: 
+2025-08-19 11:01:13,657 - __main__ - INFO - 票數: 2
+2025-08-19 11:01:13,687 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 11:01:13,691 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:01:14,951 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:01:15,124 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:01:15,315 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:01:16,542 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:01:16,542 - __main__ - INFO - 開始極限速度搶票流程...
+2025-08-19 11:01:16,542 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 11:01:16,846 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 11:01:17,038 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 11:01:22,090 - enhanced_ticket_bot - WARNING - 電影列表為空
+2025-08-19 11:01:22,091 - __main__ - ERROR - ❌ 極限速度搶票流程失敗！總耗時: 8.43 秒
+2025-08-19 11:01:24,092 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:01:26,238 - enhanced_ticket_bot - INFO - 瀏覽器已關閉
+2025-08-19 11:04:31,730 - __main__ - INFO - ⚡ 開始測試極限速度版本的威秀搶票機器人（零等待）
+2025-08-19 11:04:31,730 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 11:04:31,730 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 11:04:31,731 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 11:04:31,731 - __main__ - INFO - 目標時間: 
+2025-08-19 11:04:31,731 - __main__ - INFO - 票數: 2
+2025-08-19 11:04:31,763 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 11:04:31,765 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 11:04:33,063 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:04:33,252 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 11:04:33,412 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 11:04:34,623 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 11:04:34,624 - __main__ - INFO - 開始極限速度搶票流程...
+2025-08-19 11:04:34,624 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 11:04:34,922 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 11:04:35,225 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 11:04:35,245 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 11:04:35,382 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 11:04:35,383 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 11:04:35,736 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=139.0.7258.67); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83e13]
+	(No symbol) [0x0xf73760]
+	(No symbol) [0x0xf915d2]
+	(No symbol) [0x0xff7cac]
+	(No symbol) [0x0x1011fc9]
+	(No symbol) [0x0xff11d6]
+	(No symbol) [0x0xfc0833]
+	(No symbol) [0x0xfc16a4]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	GetHandleVerifier [0x0x1157738+94152]
+	GetHandleVerifier [0x0x11578c2+94546]
+	GetHandleVerifier [0x0x1142bda+9322]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 11:04:35,737 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 11:04:35,840 - enhanced_ticket_bot - INFO - 嘗試透過文字連結點擊時間
+2025-08-19 11:04:35,841 - enhanced_ticket_bot - INFO - 透過時間文字尋找場次: 
+2025-08-19 11:04:35,841 - enhanced_ticket_bot - WARNING - SHOW_TIME 為空，將選擇第一個可用場次
+2025-08-19 11:04:35,842 - enhanced_ticket_bot - ERROR - 透過文字點擊時間失敗: Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+	GetHandleVerifier [0x0x114fd33+62915]
+	GetHandleVerifier [0x0x114fd74+62980]
+	(No symbol) [0x0xf83c70]
+	(No symbol) [0x0xfbfaf8]
+	(No symbol) [0x0xff1296]
+	(No symbol) [0x0xfece75]
+	(No symbol) [0x0xfec3f6]
+	(No symbol) [0x0xf55755]
+	(No symbol) [0x0xf55cae]
+	(No symbol) [0x0xf5613d]
+	GetHandleVerifier [0x0x13b8d23+2590131]
+	GetHandleVerifier [0x0x13b3f6a+2570234]
+	GetHandleVerifier [0x0x11759ea+217722]
+	GetHandleVerifier [0x0x1166058+153832]
+	GetHandleVerifier [0x0x116c4bd+179533]
+	(No symbol) [0x0xf55420]
+	(No symbol) [0x0xf54c36]
+	GetHandleVerifier [0x0x14f509c+3885356]
+	BaseThreadInitThunk [0x0x757a5d49+25]
+	RtlInitializeExceptionChain [0x0x7717d2fb+107]
+	RtlGetAppContainerNamedObjectPath [0x0x7717d281+561]
+
+2025-08-19 11:04:35,842 - enhanced_ticket_bot - ERROR - 無法選擇時間: 
+2025-08-19 11:04:35,842 - __main__ - ERROR - ❌ 極限速度搶票流程失敗！總耗時: 4.11 秒
+2025-08-19 11:04:37,842 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 11:04:39,878 - enhanced_ticket_bot - INFO - 瀏覽器已關閉

@@ -1,0 +1,49 @@
+2025-08-19 10:21:27,814 - __main__ - INFO - 開始測試修復後的威秀搶票機器人
+2025-08-19 10:21:27,814 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 10:21:27,814 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 10:21:27,814 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 10:21:27,815 - __main__ - INFO - 目標時間: 
+2025-08-19 10:21:27,815 - __main__ - INFO - 票數: 2
+2025-08-19 10:21:27,844 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 10:21:27,847 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 10:21:29,018 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:21:29,184 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:21:29,371 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 10:21:30,521 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 10:21:30,521 - __main__ - INFO - 開始搶票流程...
+2025-08-19 10:21:30,522 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 10:21:30,933 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 10:21:31,159 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 10:21:31,175 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 10:21:31,306 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 10:21:31,307 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 10:21:32,348 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: name 're' is not defined
+2025-08-19 10:21:32,348 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 10:22:10,661 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 10:22:14,761 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001A39F5B91D0>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/5963c5e217b76345bfa26f1159bc0d26
+2025-08-19 10:22:23,104 - __main__ - INFO - 開始測試修復後的威秀搶票機器人
+2025-08-19 10:22:23,104 - __main__ - INFO - 目標電影: (IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲
+2025-08-19 10:22:23,104 - __main__ - INFO - 目標影城: 板橋大遠百威秀影城
+2025-08-19 10:22:23,104 - __main__ - INFO - 目標日期: 2025/08/20(三)
+2025-08-19 10:22:23,104 - __main__ - INFO - 目標時間: 
+2025-08-19 10:22:23,104 - __main__ - INFO - 票數: 2
+2025-08-19 10:22:23,136 - __main__ - INFO - 設置 WebDriver...
+2025-08-19 10:22:23,139 - WDM - INFO - ====== WebDriver manager ======
+2025-08-19 10:22:24,224 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:22:24,412 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-08-19 10:22:24,571 - WDM - INFO - Driver [C:\Users\hoover.huang\.wdm\drivers\chromedriver\win64\139.0.7258.68\chromedriver-win32/chromedriver.exe] found in cache
+2025-08-19 10:22:25,711 - enhanced_ticket_bot - INFO - Chrome WebDriver 設置完成 (隱式5s/顯性20s)
+2025-08-19 10:22:25,711 - __main__ - INFO - 開始搶票流程...
+2025-08-19 10:22:25,712 - enhanced_ticket_bot - INFO - 開始搶票流程
+2025-08-19 10:22:25,965 - enhanced_ticket_bot - INFO - 已導航到: https://www.vscinemas.com.tw/vsTicketing/ticketing/ticket.aspx
+2025-08-19 10:22:26,210 - enhanced_ticket_bot - INFO - 已選擇影城(下拉): 板橋大遠百威秀影城
+2025-08-19 10:22:26,227 - enhanced_ticket_bot - INFO - 電影列表已載入
+2025-08-19 10:22:26,358 - enhanced_ticket_bot - INFO - 已選擇電影 (關鍵字='(IMAX 日)劇場版「鬼滅之刃」無限城篇 第一章 猗窩座再襲')
+2025-08-19 10:22:26,358 - enhanced_ticket_bot - INFO - 開始選擇日期和時間
+2025-08-19 10:22:27,398 - enhanced_ticket_bot - WARNING - movieDay 區塊處理失敗: name 're' is not defined
+2025-08-19 10:22:27,398 - enhanced_ticket_bot - INFO - 嘗試使用下拉選單方式選擇日期和時間
+2025-08-19 10:22:54,411 - __main__ - INFO - 關閉瀏覽器...
+2025-08-19 10:22:58,509 - urllib3.connectionpool - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000018EE33791D0>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/fb68c138a2a49782b98a7a794fa0c1cd
+2025-08-19 10:23:02,618 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000018EE3378E10>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/fb68c138a2a49782b98a7a794fa0c1cd
+2025-08-19 10:23:06,694 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000018EE336D480>: Failed to establish a new connection: [WinError 10061] 無法連線，因為目標電腦拒絕連線。')': /session/fb68c138a2a49782b98a7a794fa0c1cd
+2025-08-19 10:23:10,753 - enhanced_ticket_bot - INFO - 瀏覽器已關閉
