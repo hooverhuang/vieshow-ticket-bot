@@ -43,7 +43,9 @@ def main():
     
     try:
         # 設置瀏覽器
-        bot.setup_driver()
+        if not bot.setup_driver():
+            logger.error("瀏覽器設置失敗，程式結束")
+            sys.exit(1)
         
         # 開始搶票
         success = bot.start_ticketing()

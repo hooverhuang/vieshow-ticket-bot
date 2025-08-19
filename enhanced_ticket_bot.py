@@ -46,13 +46,31 @@ class EnhancedVieshowTicketBot:
         chrome_options.add_experimental_option('useAutomationExtension', False)
         chrome_options.add_argument(f'--user-agent={self.ua.random}')
         
-        service = Service(ChromeDriverManager().install())
-        self.driver = webdriver.Chrome(service=service, options=chrome_options)
+        # 使用更穩定的 WebDriver 設定
+        try:
+            # 直接使用 Chrome，讓 Selenium 自動尋找 ChromeDriver
+            self.driver = webdriver.Chrome(options=chrome_options)
+            self.logger.info("成功使用 Chrome 瀏覽器")
+        except Exception as e:
+            self.logger.warning(f"Chrome 設置失敗: {str(e)}")
+            try:
+                # 備用方案：使用 Edge 瀏覽器
+                from selenium.webdriver.edge.service import Service as EdgeService
+                from selenium.webdriver.edge.options import Options as EdgeOptions
+                edge_options = EdgeOptions()
+                edge_options.add_argument('--no-sandbox')
+                edge_options.add_argument('--disable-dev-shm-usage')
+                self.driver = webdriver.Edge(options=edge_options)
+                self.logger.info("使用 Edge 瀏覽器作為備用方案")
+            except Exception as e2:
+                self.logger.error(f"所有瀏覽器設置方法都失敗: {str(e2)}")
+                return False
         self.driver.execute_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         # 啟用較穩定的等待：隱式 5s、顯性 20s
         self.driver.implicitly_wait(5)
         self.wait = WebDriverWait(self.driver, 20)
         self.logger.info("Chrome WebDriver 設置完成 (隱式5s/顯性20s)")
+        return True
     
     def navigate_to_ticketing_page(self):
         """導航到訂票頁面"""
@@ -187,19 +205,24 @@ class EnhancedVieshowTicketBot:
             self.logger.error(f"選擇電影失敗: {str(e)}")
             return False
     
-    def select_date_and_time(self):
-        """選擇日期和時間 - 平衡版本，快速但穩定"""
+    def select_date_and_time(self, max_refresh_attempts=None):
+        """選擇日期和時間 - 支援無限次重新整理直到找到目標日期"""
         try:
             import re  # 添加 re 模組導入
             self.logger.info("開始選擇日期和時間")
             
-            # 先嘗試 movieDay 區塊（較新版本）- 使用 JavaScript 避免 stale element
-            try:
-                # 短等待確保頁面穩定
-                time.sleep(0.3)
+            refresh_attempt = 0
+            while True:  # 無限循環直到找到目標日期
+                refresh_attempt += 1
+                self.logger.info(f"第 {refresh_attempt} 次嘗試尋找日期 {config.SHOW_DATE}")
                 
-                # 使用 JavaScript 直接操作 DOM，避免 Selenium 元素引用問題
-                movie_day_result = self.driver.execute_script("""
+                # 先嘗試 movieDay 區塊（較新版本）- 使用 JavaScript 避免 stale element
+                try:
+                    # 短等待確保頁面穩定
+                    time.sleep(0.1)
+                    
+                    # 使用 JavaScript 直接操作 DOM，避免 Selenium 元素引用問題
+                    movie_day_result = self.driver.execute_script("""
                     try {
                         const daySections = document.querySelectorAll('.movieDay');
                         if (!daySections || daySections.length === 0) {
@@ -370,105 +393,43 @@ class EnhancedVieshowTicketBot:
                     } catch (e) {
                         return { success: false, reason: 'js_error', error: e.message };
                     }
-                """, config.SHOW_DATE, getattr(config, 'PREFERRED_TIME_START', ''), getattr(config, 'PREFERRED_TIME_END', ''), config.SHOW_TIME)
-                
-                if movie_day_result and movie_day_result.get('success'):
-                    self.logger.info(f"已透過 JavaScript movieDay 選擇日期與時間: {movie_day_result.get('date')} {movie_day_result.get('time')}")
-                    time.sleep(0.5)
-                    return True
-                else:
-                    self.logger.info(f"JavaScript movieDay 處理結果: {movie_day_result}")
+                    """, config.SHOW_DATE, getattr(config, 'PREFERRED_TIME_START', ''), getattr(config, 'PREFERRED_TIME_END', ''), config.SHOW_TIME)
                     
-            except Exception as e:
-                self.logger.warning(f"JavaScript movieDay 處理失敗: {str(e)}")
+                    if movie_day_result and movie_day_result.get('success'):
+                        self.logger.info(f"已透過 JavaScript movieDay 選擇日期與時間: {movie_day_result.get('date')} {movie_day_result.get('time')}")
+                        time.sleep(0.2)
+                        return True
+                    else:
+                        self.logger.info(f"JavaScript movieDay 處理結果: {movie_day_result}")
+                        
+                except Exception as e:
+                    self.logger.warning(f"JavaScript movieDay 處理失敗: {str(e)}")
 
-            # 如果 movieDay 失敗，嘗試下拉選單方式
-            self.logger.info("嘗試使用下拉選單方式選擇日期和時間")
-            
-            # 選擇日期
-            date_selected = False
-            try:
-                # 尋找日期選擇器
-                date_selectors = [
-                    "select[name*='date']", "select[id*='date']", ".date-select", "[class*='date']",
-                    "select[name*='Date']", "select[id*='Date']", "#form-validation-field-1", "#form-validation-field-2"
-                ]
-                
-                for selector in date_selectors:
-                    try:
-                        date_elements = self.driver.find_elements(By.CSS_SELECTOR, selector)
-                        if date_elements:
-                            date_element = date_elements[0]
-                            select = Select(date_element)
-                            for option in select.options:
-                                option_text = option.text.strip()
-                                option_value = option.get_attribute('value') or ''
-                                
-                                # 移除星期資訊進行比較
-                                clean_option_text = re.sub(r'\([^)]*\)', '', option_text).strip()
-                                clean_show_date = re.sub(r'\([^)]*\)', '', config.SHOW_DATE).strip()
-                                
-                                if (clean_show_date in clean_option_text or 
-                                    clean_show_date in option_value or
-                                    config.SHOW_DATE in option_text or 
-                                    config.SHOW_DATE in option_value):
-                                    select.select_by_visible_text(option.text)
-                                    self.logger.info(f"選擇日期: {option.text}")
-                                    # 短等待確保選擇完成
-                                    time.sleep(0.3)
-                                    date_selected = True
-                                    break
-                            if date_selected:
-                                break
-                    except Exception:
-                        continue
-            except Exception as e:
-                self.logger.warning(f"日期選擇失敗: {str(e)}")
-
-            # 選擇時間
-            time_selected = False
-            try:
-                # 尋找時間選擇器
-                time_selectors = [
-                    "select[name*='time']", "select[name*='Time']", "select[name*='session']", "select[name*='Session']",
-                    "select[id*='time']", "select[id*='Time']", "select[id*='session']", "select[id*='Session']",
-                    "#form-validation-field-3"
-                ]
-                
-                for selector in time_selectors:
-                    try:
-                        time_elements = self.driver.find_elements(By.CSS_SELECTOR, selector)
-                        if time_elements:
-                            time_element = time_elements[0]
-                            select = Select(time_element)
-                            for option in select.options:
-                                if config.SHOW_TIME in option.text:
-                                    select.select_by_visible_text(option.text)
-                                    self.logger.info(f"選擇時間: {option.text}")
-                                    # 短等待確保選擇完成
-                                    time.sleep(0.3)
-                                    time_selected = True
-                                    break
-                            if time_selected:
-                                break
-                    except Exception:
-                        continue
-            except Exception as e:
-                self.logger.warning(f"時間選擇失敗: {str(e)}")
-
-            # 如果下拉選單都失敗，嘗試文字連結點擊
-            if not time_selected:
-                self.logger.info("嘗試透過文字連結點擊時間")
-                if self.select_show_time_by_text():
-                    time_selected = True
-
-            if not time_selected:
-                self.logger.error(f"無法選擇時間: {config.SHOW_TIME}")
-                return False
-
-            # 短等待確保所有選擇完成
-            time.sleep(0.5)
-            return True
+                # 如果沒有找到目標日期，重新整理頁面
+                self.logger.warning(f"第 {refresh_attempt} 次嘗試未找到目標日期 {config.SHOW_DATE}，重新整理頁面...")
+                try:
+                    self.driver.refresh()
+                    time.sleep(0.8)  # 加快重新整理速度
+                    
+                    # 重新選擇影城和電影
+                    if not self.safe_select_cinema():
+                        self.logger.error("重新選擇影城失敗")
+                        return False
+                    
+                    if not self.wait_for_movie_list():
+                        self.logger.error("重新等待電影列表失敗")
+                        return False
+                    
+                    if not self.select_movie():
+                        self.logger.error("重新選擇電影失敗")
+                        return False
+                    
+                    # 成功重新整理，繼續下一次循環
+                    continue
+                    
+                except Exception as e:
+                    self.logger.error(f"重新整理頁面失敗: {str(e)}")
+                    return False
             
         except Exception as e:
             self.logger.error(f"選擇日期和時間失敗: {str(e)}")
